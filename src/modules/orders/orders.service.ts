@@ -26,17 +26,22 @@ export class OrdersService {
   }
 
   async create(dto: CreateOrderDto) {
-    console.log('dto: ', dto);
-    const newOrder = this.ordersRepo.create(dto);
-    await this.ordersRepo.save(newOrder);
-    for (const item of dto.items) {
-      console.log('item: ', item);
-      await this.orderItemsServece.create({
-        ...item,
-        order: newOrder.id,
-      });
+    try {
+      const newOrder = this.ordersRepo.create(dto);
+      await this.ordersRepo.save(newOrder);
+      for (const item of dto.items) {
+        console.log('item: ', item);
+        await this.orderItemsServece.create({
+          ...item,
+          order: newOrder.id,
+        });
+      }
+      return this.findOne(newOrder.id);
+    } catch (error) {
+      console.error('Error creating order: ', error);
+
+      throw new Error('Could not create order', { cause: error });
     }
-    return this.findOne(newOrder.id);
   }
 
   async findAll() {

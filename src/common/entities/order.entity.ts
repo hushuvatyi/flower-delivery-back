@@ -36,6 +36,9 @@ export class Order {
   @Column()
   deliveryAddress: string;
 
+  @Column({ nullable: true })
+  deliveryDate: Date;
+
   @Column('float', { nullable: true })
   deliveryLat: number;
 
